@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="560.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayudantia.ejercicio.arriendos.controller.ArriendoController">
+   <children>
+      <Label layoutX="20.0" layoutY="14.0" text="GESTIÓN DE ARRIENDOS">
+         <font>
+            <Font name="System Bold" size="21.0" />
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="48.0" text="Arriendo de autos · 10% de descuento desde 7 días" textFill="#666666" />
+      <GridPane hgap="10.0" layoutX="20.0" layoutY="80.0" prefHeight="150.0" prefWidth="430.0" vgap="6.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="120.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="300.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Código" />
+            <TextField fx:id="txtCodigo" promptText="Ej: A04" GridPane.columnIndex="1" />
+            <Label text="Cliente" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCliente" promptText="Nombre y apellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Días" GridPane.rowIndex="2" />
+            <TextField fx:id="txtDias" promptText="Ej: 5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Valor diario" GridPane.rowIndex="3" />
+            <TextField fx:id="txtValorDiario" promptText="Ej: 30000" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+         </children>
+      </GridPane>
+      <HBox layoutX="20.0" layoutY="245.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#handleRegistrar" prefWidth="90.0" text="Registrar" />
+            <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#handleLimpiar" prefWidth="90.0" text="Limpiar" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#handleEditar" prefWidth="90.0" text="Editar" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminar" prefWidth="90.0" text="Eliminar" />
+         </children>
+      </HBox>
+      <Separator layoutX="20.0" layoutY="290.0" prefWidth="600.0" />
+      <TableView fx:id="tableviewArriendos" layoutX="20.0" layoutY="305.0" prefHeight="235.0" prefWidth="600.0">
+        <columns>
+          <TableColumn fx:id="columnCodigo" prefWidth="80.0" text="CÓDIGO" />
+          <TableColumn fx:id="columnCliente" prefWidth="200.0" text="CLIENTE" />
+          <TableColumn fx:id="columnDias" prefWidth="70.0" text="DÍAS" />
+          <TableColumn fx:id="columnValorDiario" prefWidth="115.0" text="VALOR DIARIO" />
+          <TableColumn fx:id="columnTotal" prefWidth="125.0" text="TOTAL" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>
